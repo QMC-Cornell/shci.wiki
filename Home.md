@@ -10,16 +10,23 @@ make -j
 If using intel compiler, compile with `make -f Makefile.intel -j`.
 
 ## Example Run
+All you need as input are `config.json` and `FCIDUMP` files. 
+
 Example inputs and outputs for carbon and chromium atoms and nitrogen molecule are in the `examples/` directory.
-All you need are config.json and FCIDUMP.  Run 1 MPI process per node and number of OpenMP threads/node = # cores/node.
-```
-mpirun -n 1 ../../shci > out
-```
+
 To run other systems, you will have to obtain an integrals file, `FCIDUMP`, and modify the values in `config.json` accordingly.
 Many software packages can generate `FCIDUMP`, such as [`PySCF`](https://github.com/sunqm/pyscf) and [`Molpro`](https://www.molpro.net/).
-If running a system with > 128 orbitals, edit shci/src/det/half_det.h and change #define N_CHUNKS 2 so that N_CHUNKS * 64 >= n_orb.
 
-Note: Arrow uses hybrid MPI+OpenMP parallelization. When using one node, make sure there is only one MPI process. When using multiple nodes, make sure all threads are running on each node.
+If running a system with > 128 orbitals, open `shci/src/det/half_det.h` and change the line `#define N_CHUNKS 2` to a number so that N_CHUNKS * 64 >= n_orb before compiling.
+
+Arrow uses hybrid MPI+OpenMP parallelization. Run 1 MPI process per node and number of OpenMP threads per node = # cores/ # nodes.
+
+This command runs with one node:
+```
+mpirun -n 1 <path_to_executable>
+```
+
+Note: When using one node, make sure there is only one MPI process. When using multiple nodes, make sure all threads are running on each node.
 
 ## SHCI Calculations
 
