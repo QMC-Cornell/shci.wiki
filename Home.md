@@ -1,0 +1,38 @@
+# Welcome to Arrow's wiki!
+
+## Orbital Optimization
+The optimization routine performs orthogonal transformations among the molecular orbitals to lower the variational energy.
+The arguments for orbital optimization should be specified in the `optimization` block in `config.json`.
+
+* `natorb_iter`: number of natural orbital iterations.*  Default: 1.
+* `optorb_iter`: number of iterations of full orbital optimization. Default: 20.
+* `micro_iter`: number of micro-iterations where the determinants are not re-selected. Default: 0.
+* `rotation_matrix`: whether to write out the orbital rotation matrix. Default: false.
+* `method`: what optimization method to use. Implementation details are in `src/chem/optimization.cc`.
+> * `amsgrad`: AMSGrad method.
+> * `newton`: Newton's method.
+> * `appnewton`: Newton's method with the orbital Hessian matrix approximated by its diagonal.
+> * `bfgs`: block matrix inversion with the BFGS method.
+* `accelerate`: use overshooting to accelerate convergence in optimization, default: false. Specific to `method`: `app_newton` and `newton`.
+* `parameters` block: optimization parameters specific to each `method` that can be fine tuned.
+
+An example input that uses the accelerated diagonal Newton's method is:
+~~~
+  "optimization":{
+          "method":"appnewton",
+          "accelerate": true,
+          "natorb_iter": 1,
+          "optorb_iter":20
+  }
+~~~
+An example input that uses the BFGS method with alternating macro- and micro-iterations is:
+~~~
+  "optimization":{
+          "method":"bfgs",
+          "natorb_iter": 1,
+          "optorb_iter":10,
+          "micro_iter": 1
+  }
+~~~
+
+The FCIDUMP file is written out for natural orbitals as `FCIDUMP_natorb` and for optimized orbitals as `FCIDUMP_optorb`. By default, Arrow prints out `FCIDUMP_optorb` every 4 iterations if the energy goes down monotonically. `FCIDUMP_optorb` will not be written out if the current energy is higher than the lowest energy so far and will instead keep on iterating until it reaches some energy lower than the lowest so far. See the implementation logic in `optimization_run()` in `src/solver/solver.h`.
