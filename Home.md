@@ -1,5 +1,9 @@
 # Welcome to Arrow's wiki!
 
+## Installation
+
+## SHCI runs
+
 ## Orbital Optimization
 The optimization routine performs orthogonal transformations among the molecular orbitals to lower the variational energy.
 The arguments for orbital optimization should be specified in the `optimization` block in `config.json`.
