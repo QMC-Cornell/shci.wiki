@@ -1,8 +1,27 @@
 # Welcome to Arrow's wiki!
 
-## Installation
+## Installation and Compilation
+Make sure you have installed MPI.
+```
+git clone --recursive https://github.com/QMC-Cornell/shci
+cd shci
+make -j
+```
+If using intel compiler, compile with `make -f Makefile.intel -j`.
 
-## SHCI runs
+## Example Run
+Example inputs and outputs for carbon and chromium atoms and nitrogen molecule are in the `examples/` directory.
+All you need are config.json and FCIDUMP.  Run 1 MPI process per node and number of OpenMP threads/node = # cores/node.
+```
+mpirun -n 1 ../../shci > out
+```
+To run other systems, you will have to obtain an integrals file, `FCIDUMP`, and modify the values in `config.json` accordingly.
+Many software packages can generate `FCIDUMP`, such as [`PySCF`](https://github.com/sunqm/pyscf) and [`Molpro`](https://www.molpro.net/).
+If running a system with > 128 orbitals, edit shci/src/det/half_det.h and change #define N_CHUNKS 2 so that N_CHUNKS * 64 >= n_orb.
+
+Note: Arrow uses hybrid MPI+OpenMP parallelization. When using one node, make sure there is only one MPI process. When using multiple nodes, make sure all threads are running on each node.
+
+## SHCI Calculations
 
 ## Orbital Optimization
 The optimization routine performs orthogonal transformations among the molecular orbitals to lower the variational energy.
