@@ -38,7 +38,7 @@ The arguments for orbital optimization should be specified in the `optimization`
 * `optorb_iter`: number of iterations of full orbital optimization. Default: 20.
 * `micro_iter`: number of micro-iterations where the determinants are not re-selected. Default: 0.
 * `rotation_matrix`: whether to write out the orbital rotation matrix. Default: false.
-* `method`: what optimization method to use. Implementation details are in `src/chem/optimization.cc`.
+* `method`: what optimization method to use. See comparison of the various methods in [this paper](https://pubs.acs.org/doi/abs/10.1021/acs.jctc.1c00385). Implementation details are in `src/chem/optimization.cc`.
 > * `amsgrad`: AMSGrad method.
 > * `newton`: Newton's method.
 > * `appnewton`: Newton's method with the orbital Hessian matrix approximated by its diagonal.
@@ -66,3 +66,16 @@ An example input that uses the BFGS method with alternating macro- and micro-ite
 ~~~
 
 The FCIDUMP file is written out for natural orbitals as `FCIDUMP_natorb` and for optimized orbitals as `FCIDUMP_optorb`. By default, Arrow prints out `FCIDUMP_optorb` every 4 iterations if the energy goes down monotonically. `FCIDUMP_optorb` will not be written out if the current energy is higher than the lowest energy so far and will instead keep on iterating until it reaches some energy lower than the lowest so far. See the implementation logic in `optimization_run()` in `src/solver/solver.h`.
+
+## Active Space Calculations
+One can partition the set of orbitals into active and virtual orbitals and restrict all excitations to be within the active space. To do this, set `chem/active_space` to true and specify the number of active orbitals in each irrep in `chem/irrep_active_space` and the program will automatically set the lowest energy orbitals in each irrep to be the active orbitals.
+~~~
+  "chem": {
+    "point_group": "D2h",
+    "active_space": true,
+    "irrep_active_space": [6,3,3,1,6,3,3,1]
+  },
+  "reorder_orbs": false,
+~~~
+
+Note that currently `reorder_orbs` needs to be set to false manually to ensure that the orbital order (based on one-determinant orbital energies) stays the same for the optimization run and the final run. 
