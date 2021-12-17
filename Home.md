@@ -56,7 +56,6 @@ Only the most important input variables are listed below.
 * `get_pair_contrib`: :palm_tree: calculate occupied pair contribution, default: false.
 * `time_sym`: :palm_tree: uses time-reversal symmetry, recommended for singlets, default: false.
 * `s2`: :palm_tree: calculates s squared, default: false.
-* `natorb`: generates natural orbitals FCIDUMP, default: false.
 * `optorb`: generates optimized orbitals FCIDUMP, default: false.
 * `second_rejection`: it uses 2nd criterion for choosing dets, useful when core excit allowed, default: false.
 * `second_rejection_factor`: default: false.
@@ -127,7 +126,7 @@ Iter 8: optimized orbitals (bfgs) E: -114.32174660 ndet: 265,582 dE: -0.00009804
 Iter 9: optimized orbitals (bfgs) E: -114.32219101 ndet: 264,690 dE: -0.00044441
 Iter 10: optimized orbitals (bfgs) E: -114.32238104 ndet: 264,452 dE: -0.00019003
 ~~~
-To see which iteration the printed FCIDUMP file corresponds to, grep for 'FCIDUMP' in addition to to 'dE:'.
+To see which iteration the printed FCIDUMP file corresponds to, grep for 'FCIDUMP' in addition to 'dE:'.
 
 ## Active Space Calculations
 One can partition the set of orbitals into active and virtual orbitals and restrict all excitations to be within the active space. To do this, set `chem/active_space` to true and specify the number of active orbitals in each irrep in `chem/irrep_active_space` and the program will automatically set the lowest energy orbitals in each irrep to be the active orbitals.
