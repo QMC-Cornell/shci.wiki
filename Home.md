@@ -141,3 +141,5 @@ One can partition the set of orbitals into active and virtual orbitals and restr
 In the output, the active orbitals in each irrep will be listed.
 
 Note that currently `reorder_orbs` needs to be set to false manually to ensure that the orbital order (based on one-determinant orbital energies) stays the same for the optimization run and the final run. 
+
+Since active-virtual rotations are included here, accelerated Newton's methods do not work well, but BFGS should still work. In addition, it is usually beneficial to calculate natural orbitals for all orbitals and not just for the active space before doing active space orbital optimization, since the starting HF orbitals can be far from optimal for the virtual space.
