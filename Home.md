@@ -29,7 +29,32 @@ mpirun -n 1 <path_to_executable>
 Note: When using one node, make sure there is only one MPI process. When using multiple nodes, make sure all threads are running on each node.
 
 ## `config.json` arguments
-Only the most important input variables are listed below.
+A minimal `config.json` file looks like this (this one is for the carbon atom provided in the `examples/` directory):
+```
+{
+  "system": "chem",
+  "n_up": 4,
+  "n_dn": 2,
+  "eps_vars": [
+    5e-5,
+    2e-5,
+    1e-5
+  ],
+  "eps_vars_schedule": [
+    2e-3,
+    1e-3,
+    5e-4,
+    2e-4,
+    1e-4
+  ],
+  "chem": {
+    "point_group": "d2h"
+  }
+}
+```
+Here, we have specified the number of electrons of both spins, the point group symmetry of the orbitals in `FCIDUMP`, and the `eps_vars` threshold values for the variational wave function. The `eps_vars_schedule` argument specified how the threshold should be gradually reduced.
+ 
+The lists below contain some more input variables that can be added.
 
 ### General
 * `n_up`, `n_dn` (required): number of up / down electrons.
@@ -80,7 +105,7 @@ The `chem` block contains input arguments specific to quantum chemistry systems.
 The optimization routine performs orthogonal transformations among the molecular orbitals to lower the variational energy.
 The arguments for orbital optimization should be specified in the `optimization` block in `config.json`.
 
-* `natorb_iter`: number of natural orbital iterations.*  Default: 1.
+* `natorb_iter`: number of natural orbital iterations.  Default: 1.
 * `optorb_iter`: number of iterations of full orbital optimization. Default: 20.
 * `micro_iter`: number of micro-iterations where the determinants are not re-selected. Default: 0.
 * `rotation_matrix`: whether to write out the orbital rotation matrix. Default: false.
